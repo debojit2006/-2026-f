@@ -1,9 +1,10 @@
-/* আবর্তন – Freshers' welcome | interactions */
+/* আবর্তন – Freshers' invitation | X-ray film scan + bone match */
 (() => {
   'use strict';
 
   /* ---- Config: edit these ---- */
-  const EVENT_START = new Date('2026-12-18T00:00:00+05:30'); // 18 December 2026. Add a time (e.g. T10:00:00+05:30) once it is fixed
+  const EVENT_START = new Date('2026-12-18T09:00:00+05:30'); // 18 Dec 2026, 9:00 AM IST
+  const EVENT_HOURS = 4;                                    // calendar length (assumed)
   const VENUE = 'Charnock Healthcare Institute';
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -11,109 +12,148 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timers = [];
 
-  /* ---- Dawn intro ---- */
-  const dawn = $('#dawn'), site = $('#site'), hint = $('#dawnHint'), beginBtn = $('#beginBtn');
-  beginBtn.addEventListener('click', () => {
-    beginBtn.disabled = true;
-    hint.textContent = 'Here it comes.';
-    dawn.classList.add('up');
+  /* ================= Intro: switch on the light box ================= */
+  const intro = $('#intro'), site = $('#site'), onBtn = $('#onBtn');
+  onBtn.addEventListener('click', () => {
+    onBtn.disabled = true; intro.classList.add('on');
     timers.push(setTimeout(() => {
-      site.hidden = false; dawn.classList.add('gone'); document.body.classList.remove('locked'); scrollTo(0, 0);
-    }, reduce ? 300 : 5200));
-  });
-  $('#replayBtn').addEventListener('click', () => {
-    timers.forEach(clearTimeout); timers = [];
-    scrollTo(0, 0); site.hidden = true; document.body.classList.add('locked');
-    dawn.classList.remove('up'); hint.textContent = 'It is still dark. Every first day begins before sunrise.';
-    resetBones();
-    beginBtn.disabled = false; dawn.classList.remove('gone'); beginBtn.focus();
+      site.hidden = false; intro.classList.add('gone'); document.body.classList.remove('locked');
+      scrollTo(0, 0); requestAnimationFrame(() => { measure(); if (reduce) revealAll(true); });
+    }, reduce ? 200 : 2300));
   });
 
-  /* ---- Know your bones ---- */
-  const BONES = {
-    skull:    { find: 'skull', name: 'Skull', tag: 'Protects the brain', text: 'The adult skull has 22 bones, most locked together by joints called sutures. The mandible, or jawbone, is the only one that moves.' },
-    clavicle: { find: 'clavicle', name: 'Clavicle', tag: 'Collarbone', text: 'The S-shaped bone between the sternum and the shoulder. It is the only bony link between the arm and the trunk, and one of the most commonly broken bones.' },
-    sternum:  { find: 'sternum', name: 'Sternum', tag: 'Breastbone', text: 'A flat bone in the middle of the chest. CPR compressions are delivered over the lower half of it.' },
-    ribs:     { find: 'ribs', name: 'Ribs', tag: '12 pairs', text: 'Seven pairs are true ribs, three are false ribs and two are floating. Together they guard the heart and lungs and move with every breath.' },
-    spine:    { find: 'spine', name: 'Spine', tag: '33 vertebrae', text: '7 cervical, 12 thoracic, 5 lumbar, 5 sacral and 4 coccygeal. The sacral and coccygeal ones fuse, so an adult spine has 26 separate bones.' },
-    humerus:  { find: 'humerus', name: 'Humerus', tag: 'Upper arm', text: 'The longest bone of the arm. Its rounded head sits in the shoulder socket and its lower end forms part of the elbow.' },
-    forearm:  { find: 'radius and ulna', name: 'Radius and ulna', tag: 'Forearm', text: 'The radius lies on the thumb side and the ulna on the little-finger side. They cross over each other to turn the palm up or down.' },
-    hand:     { find: 'hand', name: 'Hand', tag: '27 bones each', text: 'Eight carpals, five metacarpals and fourteen phalanges give the hand its fine control.' },
-    pelvis:   { find: 'pelvis', name: 'Pelvis', tag: 'Hip girdle', text: 'Two hip bones joined to the sacrum. The pelvis carries the weight of the upper body and passes it on to the legs.' },
-    femur:    { find: 'femur', name: 'Femur', tag: 'Largest bone', text: 'The thigh bone is the longest, heaviest and strongest bone in the body, roughly a quarter of a person’s height.' },
-    patella:  { find: 'patella', name: 'Patella', tag: 'Kneecap', text: 'The largest sesamoid bone, which means it grows inside a tendon. It protects the knee and improves the pull of the thigh muscles.' },
-    tibia:    { find: 'tibia', name: 'Tibia', tag: 'Shinbone', text: 'The second longest bone in the body. It takes most of the body’s weight below the knee.' },
-    fibula:   { find: 'fibula', name: 'Fibula', tag: 'Slim lower-leg bone', text: 'It runs beside the tibia and steadies the ankle, but carries very little body weight.' },
-    foot:     { find: 'foot', name: 'Foot', tag: '26 bones each', text: 'Seven tarsals, five metatarsals and fourteen phalanges form the arches that carry us through every shift.' }
-  };
-  const boneEls = $$('#skeleton .bone'), tagEl = $('#boneTag'), nameEl = $('#boneName'), textEl = $('#boneText'), nextBtn = $('#boneNext');
-  let mode = 'learn', queue = [], qn = 0, target = null, tries = 0, score = 0, locked = false;
-  const TEST_LEN = 8;
+  /* ================= X-ray film scan ================= */
+  $$('.layer').forEach(l => (l.innerHTML = $('#artTpl').innerHTML));
+  const film = $('#film'), body = $('#filmBody'), reveal = $('#reveal'), lens = $('#lens'), pct = $('#scanPct'), hint = $('#hint');
+  const COLS = 14, ROWS = 8;
+  let W = 0, H = 0, R = 140, curR = 140, seen = new Set(), done = false, lastUser = 0, raf = 0;
+
+  const setPos = (x, y) => { reveal.style.setProperty('--x', x + 'px'); reveal.style.setProperty('--y', y + 'px'); lens.style.transform = `translate(${x - lens.offsetWidth / 2}px,${y - lens.offsetHeight / 2}px)`; };
+  const setR = r => { curR = r; reveal.style.setProperty('--r', r + 'px'); lens.style.width = lens.style.height = r * 1.7 + 'px'; };
+  function measure() {
+    const b = body.getBoundingClientRect(); W = b.width; H = b.height;
+    R = Math.max(90, Math.min(170, Math.min(W, H) * 0.3));
+    if (!done) { setR(R); setPos(W / 2, H / 2); }
+  }
+  addEventListener('resize', measure);
+
+  function animateR(to, ms = 800) {
+    cancelAnimationFrame(raf); const from = curR, t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3; setR(from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  }
+  function revealAll(instant) {
+    if (done && !instant) return; done = true; film.classList.add('done');
+    pct.textContent = 'SCAN COMPLETE'; hint.textContent = 'Scan complete. The full report is just below.';
+    const big = Math.hypot(W, H);
+    instant ? setR(big) : animateR(big, 900);
+  }
+  function finish() { film.classList.remove('flash'); void film.offsetWidth; film.classList.add('flash'); revealAll(); }
+
+  function mark(x, y) {
+    for (let i = 0; i < COLS; i++) for (let j = 0; j < ROWS; j++) {
+      if (Math.hypot((i + .5) * W / COLS - x, (j + .5) * H / ROWS - y) < R * 0.9) seen.add(i * ROWS + j);
+    }
+    const p = seen.size / (COLS * ROWS);
+    if (!done) pct.textContent = 'SCAN ' + Math.min(99, Math.round(p * 100)) + '%';
+    if (p >= 0.85) finish();
+  }
+  function onMove(e) {
+    if (done) return;
+    const b = body.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    lastUser = performance.now(); setPos(x, y); mark(x, y);
+  }
+  body.addEventListener('pointermove', onMove);
+  body.addEventListener('pointerdown', onMove);
+  $('#revealAll').addEventListener('click', () => revealAll());
+
+  // gentle auto-sweep while the visitor is idle, so the film never looks empty
+  (function auto(now) {
+    if (!done && !reduce && W && now - lastUser > 2200) {
+      setPos(W * (.5 + .38 * Math.sin(now / 1500)), H * (.5 + .32 * Math.sin(now / 900 + 1)));
+    }
+    requestAnimationFrame(auto);
+  })(0);
+
+  /* ================= Countdown + calendar ================= */
+  const cd = { d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s') }, pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const diff = EVENT_START - new Date();
+    if (diff <= 0) { $('#countdown').innerHTML = '<p style="font:800 1.8rem var(--disp);color:var(--glow)">The welcome has begun. See you there.</p>'; return clearInterval(iv); }
+    const s = Math.floor(diff / 1000);
+    cd.d.textContent = pad(Math.floor(s / 86400)); cd.h.textContent = pad(Math.floor(s % 86400 / 3600));
+    cd.m.textContent = pad(Math.floor(s % 3600 / 60)); cd.s.textContent = pad(s % 60);
+  }
+  const iv = setInterval(tick, 1000); tick();
+  $('#calBtn').addEventListener('click', () => {
+    const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const end = new Date(EVENT_START.getTime() + EVENT_HOURS * 3600e3);
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Abartan//Freshers//EN', 'BEGIN:VEVENT',
+      `UID:abartan-fresh-${EVENT_START.getTime()}@welcome`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(EVENT_START)}`, `DTEND:${fmt(end)}`,
+      'SUMMARY:আবর্তন – Welcome of the first-year batch', `LOCATION:${VENUE}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'abartan-welcome.ics' });
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* ================= Bone match game ================= */
+  const POOL = [
+    ['Femur', 'The longest, strongest bone in the body', 'It is roughly a quarter of your height.'],
+    ['Clavicle', 'The collarbone', 'The only bony link between the arm and the trunk.'],
+    ['Stapes', 'The smallest bone, deep in the ear', 'It is only about 3 mm long.'],
+    ['Patella', 'The kneecap', 'The largest sesamoid bone, one that grows inside a tendon.'],
+    ['Sternum', 'The breastbone', 'CPR compressions are delivered over its lower half.'],
+    ['Mandible', 'The jawbone', 'The only movable bone of the skull.'],
+    ['Humerus', 'The upper arm bone', 'The longest bone of the arm.'],
+    ['Tibia', 'The shinbone', 'It takes most of your weight below the knee.'],
+    ['Scapula', 'The shoulder blade', 'A flat, triangular bone on the back of the chest.'],
+    ['Radius', 'Forearm bone on the thumb side', 'It crosses the ulna to turn your palm up or down.']
+  ];
+  const BONE_ICON = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M13 27 L27 13"/><circle cx="9" cy="27" r="4"/><circle cx="13" cy="31" r="4"/><circle cx="27" cy="9" r="4"/><circle cx="31" cy="13" r="4"/></svg>';
+  const grid = $('#gGrid'), fact = $('#gFact'), result = $('#gResult');
+  let first = null, lock = false, moves = 0, pairs = 0, secs = 0, clock = null;
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
-  const mark = id => boneEls.forEach(b => b.classList.toggle('sel', b.dataset.id === id));
-  const show = (tag, name, text) => { tagEl.textContent = tag; nameEl.textContent = name; textEl.textContent = text; };
+  const fmtT = s => Math.floor(s / 60) + ':' + pad(s % 60);
 
-  function learn(id) { const b = BONES[id]; mark(id); show(b.tag, b.name, b.text); nextBtn.hidden = true; }
-  function nextQ() {
-    mark(null); nextBtn.hidden = true; locked = false;
-    if (qn >= queue.length) {
-      const msg = score >= 7 ? 'Brilliant. You already know your way around the skeleton.' : score >= 4 ? 'Good start. Switch to Learn mode and revise the ones you missed.' : 'Every technologist starts here. Try Learn mode, then come back.';
-      show('Finished', `${score} of ${queue.length} on the first try`, msg);
-      nextBtn.textContent = 'Play again'; nextBtn.hidden = false; target = null; return;
-    }
-    target = queue[qn]; tries = 0;
-    show(`Question ${qn + 1} of ${queue.length}`, `Find the ${BONES[target].find}`, 'Tap it on the skeleton.');
-  }
-  function startTest() { queue = shuffle(Object.keys(BONES)).slice(0, TEST_LEN); qn = 0; score = 0; nextBtn.textContent = 'Next bone'; nextQ(); }
-  function answer(id) {
-    if (locked || !target) return;
-    const el = boneEls.find(b => b.dataset.id === id);
-    if (id === target) {
-      if (tries === 0) score++; locked = true; mark(id);
-      show('Correct', BONES[id].name, BONES[id].text);
-      qn++; nextBtn.textContent = qn >= queue.length ? 'See my score' : 'Next bone'; nextBtn.hidden = false;
-    } else {
-      tries++; el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 500);
-      textEl.textContent = `That is the ${BONES[id].find}. Try again.`;
-    }
-  }
-  nextBtn.addEventListener('click', () => (target === null && qn >= queue.length && nextBtn.textContent === 'Play again') ? startTest() : nextQ());
-  boneEls.forEach(b => {
-    const go = () => (mode === 'learn' ? learn(b.dataset.id) : answer(b.dataset.id));
-    b.addEventListener('click', go);
-    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  });
-  function setMode(m) {
-    mode = m; $$('.tabs button[data-mode]').forEach(t => t.setAttribute('aria-selected', t.dataset.mode === m));
-    m === 'learn' ? learn('femur') : startTest();
-  }
-  $$('.tabs button[data-mode]').forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
-  function resetBones() { setMode('learn'); }
-  resetBones();
-
-  /* ---- Event details, countdown, calendar ---- */
-  $('#evWhere').textContent = VENUE;
-  if (EVENT_START) {
-    $('#evWhen').textContent = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }).format(EVENT_START);
-    $('#countdown').hidden = false; $('#calBtn').hidden = false;
-    const cd = { d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s') }, pad = n => String(n).padStart(2, '0');
-    const tick = () => {
-      const diff = EVENT_START - new Date();
-      if (diff <= 0) { $('#countdown').innerHTML = '<p style="font:800 2rem var(--disp);color:var(--sun)">The morning is here. See you there.</p>'; return clearInterval(iv); }
-      const s = Math.floor(diff / 1000);
-      cd.d.textContent = pad(Math.floor(s / 86400)); cd.h.textContent = pad(Math.floor(s % 86400 / 3600));
-      cd.m.textContent = pad(Math.floor(s % 3600 / 60)); cd.s.textContent = pad(s % 60);
-    };
-    const iv = setInterval(tick, 1000); tick();
-    $('#calBtn').addEventListener('click', () => {
-      const day = new Date(EVENT_START.getTime() + 5.5 * 3600e3), nxt = new Date(day.getTime() + 864e5);
-      const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Abartan//Freshers//EN', 'BEGIN:VEVENT',
-        `UID:abartan-fresh-${ymd(day)}@welcome`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`,
-        `DTSTART;VALUE=DATE:${ymd(day)}`, `DTEND;VALUE=DATE:${ymd(nxt)}`,
-        'SUMMARY:আবর্তন – Welcome for the first-year batch', `LOCATION:${VENUE}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'abartan-welcome.ics' });
-      document.body.appendChild(a); a.click(); a.remove();
+  function newRound() {
+    clearInterval(clock); clock = null; secs = 0; moves = 0; pairs = 0; first = null; lock = false;
+    $('#gMoves').textContent = 0; $('#gTime').textContent = '0:00'; $('#gPairs').textContent = 0;
+    fact.textContent = 'Your first match will show a bone fact here.'; result.hidden = true; grid.innerHTML = '';
+    const pick = shuffle([...POOL]).slice(0, 6);
+    const cards = shuffle(pick.flatMap((p, i) => [{ i, text: p[0], name: true, p }, { i, text: p[1], name: false, p }]));
+    cards.forEach(c => {
+      const b = document.createElement('button'); b.className = 'gc'; b.dataset.i = c.i; b.setAttribute('aria-label', 'Face-down card');
+      b.innerHTML = `<span class="gc-in"><span class="gc-face gc-front">${BONE_ICON}</span><span class="gc-face gc-back ${c.name ? 'name' : ''}"></span></span>`;
+      $('.gc-back', b).textContent = c.text; b.onclick = () => flip(b, c); grid.appendChild(b);
     });
   }
+  function flip(b, c) {
+    if (lock || b.classList.contains('flip') || b.classList.contains('done')) return;
+    if (!clock) clock = setInterval(() => { secs++; $('#gTime').textContent = fmtT(secs); }, 1000);
+    b.classList.add('flip'); b.setAttribute('aria-label', c.text);
+    if (!first) { first = { b, c }; return; }
+    moves++; $('#gMoves').textContent = moves;
+    if (first.c.i === c.i) {
+      [first.b, b].forEach(x => { x.classList.remove('flip'); x.classList.add('done'); });
+      fact.textContent = `${c.p[0]}: ${c.p[1].toLowerCase()}. ${c.p[2]}`; first = null; pairs++; $('#gPairs').textContent = pairs;
+      if (pairs === 6) {
+        clearInterval(clock); const stars = moves <= 10 ? 3 : moves <= 14 ? 2 : 1;
+        result.hidden = false;
+        result.innerHTML = `<b>${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</b><p></p>`;
+        $('p', result).textContent = `All six bones matched in ${moves} moves and ${fmtT(secs)}. ${stars === 3 ? 'You already think like an anatomist.' : 'Play another round and beat your score.'}`;
+      }
+    } else {
+      lock = true; const a = first; first = null;
+      setTimeout(() => { [a.b, b].forEach(x => { x.classList.remove('flip'); x.setAttribute('aria-label', 'Face-down card'); }); lock = false; }, reduce ? 300 : 900);
+    }
+  }
+  $('#gReset').addEventListener('click', newRound); newRound();
+
+  /* ================= Replay: switch the light box off ================= */
+  $('#replayBtn').addEventListener('click', () => {
+    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+    scrollTo(0, 0); site.hidden = true; document.body.classList.add('locked');
+    seen.clear(); done = false; film.classList.remove('done', 'flash'); pct.textContent = 'SCAN 0%';
+    hint.textContent = 'Move your finger or mouse across the film to scan for your invitation.';
+    newRound(); intro.classList.remove('on', 'gone'); onBtn.disabled = false; onBtn.focus();
+  });
 })();
