@@ -56,57 +56,37 @@
       </div>
     </section>
 
-    <!-- ORBIT EXPLORER -->
-    <section id="orbit" class="sheet night">
-      <div class="wrap two orbit-grid">
-        <svg id="orbits" viewBox="0 0 400 400" role="img" aria-label="Four orbits around a sun, one for each year of the course">
-          <circle class="core" cx="200" cy="200" r="26"/>
-          <g class="orbit active" data-y="0"><circle class="ring" cx="200" cy="200" r="62"/><g class="spin" style="--d:12s"><circle class="planet" cx="262" cy="200" r="8"/></g></g>
-          <g class="orbit" data-y="1"><circle class="ring" cx="200" cy="200" r="100"/><g class="spin" style="--d:20s"><circle class="planet" cx="300" cy="200" r="8"/></g></g>
-          <g class="orbit" data-y="2"><circle class="ring" cx="200" cy="200" r="138"/><g class="spin" style="--d:30s"><circle class="planet" cx="338" cy="200" r="8"/></g></g>
-          <g class="orbit" data-y="3"><circle class="ring" cx="200" cy="200" r="176"/><g class="spin" style="--d:42s"><circle class="planet" cx="376" cy="200" r="8"/></g></g>
-        </svg>
+    <!-- BONES -->
+    <section id="bones" class="sheet night">
+      <div class="wrap two bones-grid">
+        <div class="skeleton-wrap"><svg id="skeleton" viewBox="0 0 300 640" role="group" aria-label="Skeleton, front view. Select a bone."><g class="bone" data-id="spine" tabindex="0" role="button" aria-label="Spine"><line class="hit" x1="150" y1="72" x2="150" y2="296" stroke-width="26"/><line class="vert" x1="150" y1="74" x2="150" y2="292" stroke-width="13" stroke-dasharray="8 3"/></g><g class="bone" data-id="ribs" tabindex="0" role="button" aria-label="Ribs"><rect class="hit" x="92" y="116" width="116" height="118"/><path d="M112 120 Q124 144 146 140"/><path d="M188 120 Q176 144 154 140"/><path d="M104 134 Q116 158 146 154"/><path d="M196 134 Q184 158 154 154"/><path d="M98 148 Q110 172 146 168"/><path d="M202 148 Q190 172 154 168"/><path d="M96 162 Q108 186 146 182"/><path d="M204 162 Q192 186 154 182"/><path d="M96 176 Q108 200 146 196"/><path d="M204 176 Q192 200 154 196"/><path d="M100 190 Q112 214 146 210"/><path d="M200 190 Q188 214 154 210"/><path d="M108 204 Q120 228 146 224"/><path d="M192 204 Q180 228 154 224"/></g><g class="bone" data-id="sternum" tabindex="0" role="button" aria-label="Sternum"><rect class="hit" x="138" y="112" width="24" height="90" /><rect class="f" x="145" y="114" width="10" height="72" rx="5"/><line x1="150" y1="188" x2="150" y2="200" stroke-width="4"/></g><g class="bone" data-id="clavicle" tabindex="0" role="button" aria-label="Clavicle"><path class="hit" d="M146 108 Q124 96 94 108" stroke-width="20"/><path class="hit" d="M154 108 Q176 96 206 108" stroke-width="20"/><path d="M146 108 Q124 96 94 108" stroke-width="6"/><path d="M154 108 Q176 96 206 108" stroke-width="6"/></g><g class="bone" data-id="skull" tabindex="0" role="button" aria-label="Skull"><path class="f" d="M120 38 C120 8 180 8 180 38 C180 54 174 64 166 70 L134 70 C126 64 120 54 120 38Z" stroke-width="3"/><circle cx="138" cy="40" r="5" stroke-width="2"/><circle cx="162" cy="40" r="5" stroke-width="2"/><path d="M147 52 L150 47 L153 52" stroke-width="2"/><path d="M136 72 Q150 90 164 72" stroke-width="3"/></g><g class="bone" data-id="pelvis" tabindex="0" role="button" aria-label="Pelvis"><path class="f" stroke-width="3" d="M150 292 C140 282 112 270 100 282 C92 300 98 326 116 342 L142 352 Q150 336 158 352 L184 342 C202 326 208 300 200 282 C188 270 160 282 150 292 Z"/></g><g class="bone" data-id="humerus" tabindex="0" role="button" aria-label="Humerus"><line class="hit" x1="96" y1="112" x2="78" y2="214" stroke-width="24"/><line class="hit" x1="204" y1="112" x2="222" y2="214" stroke-width="24"/><line x1="96" y1="112" x2="78" y2="214" stroke-width="12"/><line x1="204" y1="112" x2="222" y2="214" stroke-width="12"/></g><g class="bone" data-id="forearm" tabindex="0" role="button" aria-label="Radius and ulna"><line class="hit" x1="70" y1="222" x2="70" y2="326" stroke-width="28"/><line class="hit" x1="230" y1="222" x2="230" y2="326" stroke-width="28"/><line x1="76" y1="222" x2="56" y2="322" stroke-width="6"/><line x1="84" y1="222" x2="80" y2="326" stroke-width="6"/><line x1="224" y1="222" x2="244" y2="322" stroke-width="6"/><line x1="216" y1="222" x2="220" y2="326" stroke-width="6"/></g><g class="bone" data-id="hand" tabindex="0" role="button" aria-label="Hand"><ellipse class="hit" cx="66" cy="348" rx="22" ry="28"/><ellipse class="hit" cx="234" cy="348" rx="22" ry="28"/><ellipse class="f" cx="66" cy="346" rx="14" ry="20" stroke-width="3"/><ellipse class="f" cx="234" cy="346" rx="14" ry="20" stroke-width="3"/><path d="M60 338 L58 360 M66 336 L66 364 M72 338 L74 360 M240 338 L242 360 M234 336 L234 364 M228 338 L226 360" stroke-width="2"/></g><g class="bone" data-id="femur" tabindex="0" role="button" aria-label="Femur"><line class="hit" x1="124" y1="346" x2="134" y2="468" stroke-width="28"/><line class="hit" x1="176" y1="346" x2="166" y2="468" stroke-width="28"/><line x1="124" y1="348" x2="134" y2="468" stroke-width="14"/><line x1="176" y1="348" x2="166" y2="468" stroke-width="14"/><circle class="f" cx="121" cy="347" r="8" stroke-width="3"/><circle class="f" cx="179" cy="347" r="8" stroke-width="3"/></g><g class="bone" data-id="patella" tabindex="0" role="button" aria-label="Patella"><circle class="hit" cx="135" cy="480" r="17"/><circle class="hit" cx="165" cy="480" r="17"/><circle class="f" cx="135" cy="480" r="9" stroke-width="3"/><circle class="f" cx="165" cy="480" r="9" stroke-width="3"/></g><g class="bone" data-id="tibia" tabindex="0" role="button" aria-label="Tibia"><line class="hit" x1="139" y1="494" x2="140" y2="600" stroke-width="13"/><line class="hit" x1="161" y1="494" x2="160" y2="600" stroke-width="13"/><line x1="138" y1="494" x2="140" y2="600" stroke-width="9"/><line x1="162" y1="494" x2="160" y2="600" stroke-width="9"/></g><g class="bone" data-id="fibula" tabindex="0" role="button" aria-label="Fibula"><line class="hit" x1="126" y1="494" x2="127" y2="596" stroke-width="10"/><line class="hit" x1="174" y1="494" x2="173" y2="596" stroke-width="10"/><line x1="127" y1="494" x2="127" y2="596" stroke-width="4"/><line x1="173" y1="494" x2="173" y2="596" stroke-width="4"/></g><g class="bone" data-id="foot" tabindex="0" role="button" aria-label="Foot"><ellipse class="hit" cx="134" cy="618" rx="24" ry="14"/><ellipse class="hit" cx="166" cy="618" rx="24" ry="14"/><ellipse class="f" cx="134" cy="618" rx="20" ry="9" stroke-width="3"/><ellipse class="f" cx="166" cy="618" rx="20" ry="9" stroke-width="3"/></g></svg></div>
         <div>
-          <h2>Your orbit</h2>
-          <p class="lead">Four years, four orbits, one sun. Tap a year to see where it leads.</p>
-          <div class="tabs" role="tablist" aria-label="Year of the course">
-            <button role="tab" aria-selected="true" data-y="0">1st year</button>
-            <button role="tab" aria-selected="false" data-y="1">2nd year</button>
-            <button role="tab" aria-selected="false" data-y="2">3rd year</button>
-            <button role="tab" aria-selected="false" data-y="3">Internship</button>
+          <h2>Know your bones</h2>
+          <p class="lead">Every great technologist starts with the body. Tap a bone to meet it, or switch to test mode.</p>
+          <div class="tabs" role="tablist" aria-label="Mode">
+            <button role="tab" aria-selected="true" data-mode="learn">Learn</button>
+            <button role="tab" aria-selected="false" data-mode="test">Test yourself</button>
           </div>
           <div class="orb-panel" aria-live="polite">
-            <span class="tag" id="orbTag">You are here</span>
-            <h3 id="orbTitle">Foundations</h3>
-            <p id="orbText">Learn the language of the hospital, the basics of the body, and how to carry yourself in scrubs.</p>
+            <span class="tag" id="boneTag">Largest bone</span>
+            <h3 id="boneName">Femur</h3>
+            <p id="boneText"></p>
+            <button class="btn" id="boneNext" hidden>Next bone</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- QUIZ -->
-    <section id="quiz" class="sheet sun">
-      <div class="wrap two">
-        <div>
-          <h2>Which role are you in the team?</h2>
-          <p class="lead">Five quick questions. There are no right answers, so pick the one that feels most like you.</p>
-        </div>
-        <div class="quiz-box" id="quizBox" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- MATCH GAME -->
-    <section id="match" class="sheet chalk">
+    <!-- BONE FACTS -->
+    <section id="facts" class="sheet chalk">
       <div class="wrap">
-        <h2>Match the tool</h2>
-        <p class="lead">Flip two cards to pair each tool with what it does. Fewer moves is better.</p>
-        <div class="match-bar">
-          <span>Moves <b id="mvCount">0</b></span>
-          <span>Pairs <b id="pairCount">0</b> of 6</span>
-          <button class="btn ghost" id="mvReset">Shuffle again</button>
+        <h2>Bones in numbers</h2>
+        <div class="facts">
+          <div class="fact"><b>206</b><p>bones in an adult body. Babies are born with roughly 270 to 300 that fuse as they grow.</p></div>
+          <div class="fact"><b>Femur</b><p>The thigh bone is the longest, heaviest and strongest bone in the body.</p></div>
+          <div class="fact"><b>Stapes</b><p>The smallest bone, deep in the middle ear. It is only about 3 mm long.</p></div>
+          <div class="fact"><b>Marrow</b><p>Inside many bones, marrow makes the body’s red cells, white cells and platelets.</p></div>
         </div>
-        <div class="match-grid" id="matchGrid"></div>
-        <p class="done-msg" id="matchDone" hidden></p>
       </div>
     </section>
 
@@ -115,7 +95,7 @@
       <div class="wrap">
         <h2>The welcome morning</h2>
         <dl class="list">
-          <div><dt>When</dt><dd id="evWhen">Date and time will be announced soon</dd></div>
+          <div><dt>When</dt><dd id="evWhen">Friday, 18 December</dd></div>
           <div><dt>Where</dt><dd id="evWhere">Charnock Healthcare Institute</dd></div>
         </dl>
         <div class="countdown" id="countdown" hidden aria-live="polite">
