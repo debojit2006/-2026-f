@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>আবর্তন – Welcome, First Year</title>
+  <meta name="description" content="A welcome from Charnock Healthcare Institute to the first-year batch.">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- ============ DAWN INTRO ============ -->
+  <section id="dawn" class="dawn" aria-label="Opening screen">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="sun-rise" aria-hidden="true"></div>
+    <div class="ground" aria-hidden="true"></div>
+    <div class="dawn-text">
+      <p class="dawn-hi" id="dawnHi">স্বাগতম</p>
+      <h1 class="dawn-title">আবর্তন</h1>
+    </div>
+    <div class="dawn-ui">
+      <p id="dawnHint">It is still dark. Every first day begins before sunrise.</p>
+      <button class="btn" id="beginBtn">Begin your first day</button>
+    </div>
+  </section>
+
+  <!-- ============ SITE ============ -->
+  <div id="site" hidden>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-sun" aria-hidden="true"></div>
+      <div class="hero-text">
+        <h2 class="title">আবর্তন</h2>
+        <p class="hero-line">Your first morning. A new cycle begins.</p>
+        <p class="hero-sub">Welcome to the first-year batch of Charnock Healthcare Institute</p>
+        <a href="#welcome" class="btn">Read our welcome</a>
+      </div>
+    </header>
+
+    <!-- WELCOME MESSAGE -->
+    <section id="welcome" class="sheet chalk">
+      <div class="wrap two">
+        <h2 class="big-hi">স্বাগতম<span class="dot"></span></h2>
+        <div class="bn-text">
+          <p>নতুন করিডোর, নতুন মুখ, আর মনে হাজারটা প্রশ্ন—প্রথম দিনটা এমনই হয়। চিন্তা কোরো না, আমরাও একদিন ঠিক এখানেই দাঁড়িয়েছিলাম।</p>
+          <p>আজ যাঁরা ইন্টার্ন হয়ে বিদায় নিচ্ছেন, তাঁরাও একদিন তোমাদের মতোই প্রথম সকালে এই প্রাঙ্গণে পা রেখেছিলেন। এভাবেই ঘুরে ঘুরে আসে আবর্তন—একদল পথ দেখিয়ে যায়, আরেকদল সেই পথে হাঁটতে শুরু করে।</p>
+          <p class="strong">স্বাগতম, নতুন বন্ধুরা। তোমাদের যাত্রা শুভ হোক।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORBIT EXPLORER -->
+    <section id="orbit" class="sheet night">
+      <div class="wrap two orbit-grid">
+        <svg id="orbits" viewBox="0 0 400 400" role="img" aria-label="Four orbits around a sun, one for each year of the course">
+          <circle class="core" cx="200" cy="200" r="26"/>
+          <g class="orbit active" data-y="0"><circle class="ring" cx="200" cy="200" r="62"/><g class="spin" style="--d:12s"><circle class="planet" cx="262" cy="200" r="8"/></g></g>
+          <g class="orbit" data-y="1"><circle class="ring" cx="200" cy="200" r="100"/><g class="spin" style="--d:20s"><circle class="planet" cx="300" cy="200" r="8"/></g></g>
+          <g class="orbit" data-y="2"><circle class="ring" cx="200" cy="200" r="138"/><g class="spin" style="--d:30s"><circle class="planet" cx="338" cy="200" r="8"/></g></g>
+          <g class="orbit" data-y="3"><circle class="ring" cx="200" cy="200" r="176"/><g class="spin" style="--d:42s"><circle class="planet" cx="376" cy="200" r="8"/></g></g>
+        </svg>
+        <div>
+          <h2>Your orbit</h2>
+          <p class="lead">Four years, four orbits, one sun. Tap a year to see where it leads.</p>
+          <div class="tabs" role="tablist" aria-label="Year of the course">
+            <button role="tab" aria-selected="true" data-y="0">1st year</button>
+            <button role="tab" aria-selected="false" data-y="1">2nd year</button>
+            <button role="tab" aria-selected="false" data-y="2">3rd year</button>
+            <button role="tab" aria-selected="false" data-y="3">Internship</button>
+          </div>
+          <div class="orb-panel" aria-live="polite">
+            <span class="tag" id="orbTag">You are here</span>
+            <h3 id="orbTitle">Foundations</h3>
+            <p id="orbText">Learn the language of the hospital, the basics of the body, and how to carry yourself in scrubs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="sheet sun">
+      <div class="wrap two">
+        <div>
+          <h2>Which role are you in the team?</h2>
+          <p class="lead">Five quick questions. There are no right answers, so pick the one that feels most like you.</p>
+        </div>
+        <div class="quiz-box" id="quizBox" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MATCH GAME -->
+    <section id="match" class="sheet chalk">
+      <div class="wrap">
+        <h2>Match the tool</h2>
+        <p class="lead">Flip two cards to pair each tool with what it does. Fewer moves is better.</p>
+        <div class="match-bar">
+          <span>Moves <b id="mvCount">0</b></span>
+          <span>Pairs <b id="pairCount">0</b> of 6</span>
+          <button class="btn ghost" id="mvReset">Shuffle again</button>
+        </div>
+        <div class="match-grid" id="matchGrid"></div>
+        <p class="done-msg" id="matchDone" hidden></p>
+      </div>
+    </section>
+
+    <!-- EVENT -->
+    <section id="event" class="sheet night">
+      <div class="wrap">
+        <h2>The welcome morning</h2>
+        <dl class="list">
+          <div><dt>When</dt><dd id="evWhen">Date and time will be announced soon</dd></div>
+          <div><dt>Where</dt><dd id="evWhere">Charnock Healthcare Institute</dd></div>
+        </dl>
+        <div class="countdown" id="countdown" hidden aria-live="polite">
+          <div><b id="cd-d">00</b><small>days</small></div>
+          <div><b id="cd-h">00</b><small>hours</small></div>
+          <div><b id="cd-m">00</b><small>minutes</small></div>
+          <div><b id="cd-s">00</b><small>seconds</small></div>
+        </div>
+        <div class="row-btns">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Charnock+Healthcare+Institute">Open map</a>
+          <button class="btn ghost-light" id="calBtn" hidden>Save to calendar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <footer class="sheet sun closing">
+      <p class="close-bn">স্বাগতম, আবর্তনের নতুন আবর্তে।</p>
+      <p class="close-en">The circle turns. You are part of it now.</p>
+      <button class="btn dark" id="replayBtn">Watch the sunrise again</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
