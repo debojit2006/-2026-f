@@ -88,56 +88,35 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-botto
 .bn-text p{font:400 clamp(1.2rem,2.5vw,1.45rem)/2 var(--body);margin-bottom:1.2rem}
 .bn-text .strong{font-weight:600;font-family:var(--disp);font-size:1.5rem}
 
-/* ===== Orbit explorer ===== */
-#orbits{width:100%;max-width:460px;margin:0 auto;display:block}
-#orbits .core{fill:var(--sun);filter:drop-shadow(0 0 14px rgba(245,168,28,.9))}
-#orbits .ring{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.5;transition:stroke .3s,stroke-width .3s}
-#orbits .planet{fill:#fff;transition:fill .3s,r .3s}
-#orbits .spin{transform-origin:200px 200px;animation:spin2 var(--d) linear infinite}
-@keyframes spin2{to{transform:rotate(360deg)}}
-#orbits .orbit{cursor:pointer}
-#orbits .orbit.active .ring{stroke:var(--sun);stroke-width:3}
-#orbits .orbit.active .planet{fill:var(--sun);r:12}
+/* ===== Bones ===== */
+.skeleton-wrap{display:flex;justify-content:center}
+#skeleton{width:100%;max-width:300px;height:auto;display:block;--bone:#EAE4D3}
+.bone{cursor:pointer;outline:none}
+.bone :not(.hit){fill:none;stroke:var(--bone);stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s,fill .2s,filter .2s}
+.bone .vert{stroke-linecap:butt}
+.bone .f{fill:rgba(234,228,211,.16)}
+.bone .hit{stroke:transparent;fill:transparent}
+.bone:hover :not(.hit),.bone:focus-visible :not(.hit){stroke:var(--sun-soft)}
+.bone.sel :not(.hit){stroke:var(--sun);filter:drop-shadow(0 0 6px rgba(245,168,28,.85))}
+.bone.sel .f{fill:rgba(245,168,28,.28)}
+.bone.wrong{animation:shake .4s}
+.bone.wrong :not(.hit){stroke:#ff7b6b}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
-.tabs button{font:500 1rem var(--body);color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:.45rem 1rem;cursor:pointer;transition:background .2s,color .2s}
+.tabs button{font:500 1rem var(--body);color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:.45rem 1.1rem;cursor:pointer;transition:background .2s,color .2s}
 .tabs button[aria-selected="true"]{background:var(--sun);color:var(--night);border-color:var(--sun)}
-.orb-panel{background:var(--night2);border-radius:20px;padding:1.5rem 1.6rem;min-height:11rem}
+.orb-panel{background:var(--night2);border-radius:20px;padding:1.5rem 1.6rem;min-height:13rem}
 .orb-panel .tag{display:inline-block;font-size:.85rem;font-weight:600;background:var(--sun);color:var(--night);border-radius:999px;padding:.1rem .8rem;margin-bottom:.6rem}
 .orb-panel h3{font-size:1.9rem;font-weight:800;margin-bottom:.3rem}
-.orb-panel p{opacity:.85}
+.orb-panel p{opacity:.88}
+.orb-panel .btn{margin-top:1rem}
 
-/* ===== Quiz ===== */
-.quiz-box{background:var(--night);color:#fff;border-radius:24px;padding:clamp(1.4rem,4vw,2.2rem);min-height:22rem}
-.q-prog{height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:1.2rem}
-.q-prog i{display:block;height:100%;background:var(--sun);transition:width .4s var(--ease)}
-.q-count{font-size:.95rem;color:var(--sun-soft);margin-bottom:.4rem}
-.q-text{font:800 clamp(1.4rem,3.2vw,1.8rem)/1.25 var(--disp);margin-bottom:1.2rem}
-.q-opts{display:grid;gap:.7rem}
-.q-opts button{
-  text-align:left;font:400 1.05rem/1.4 var(--body);color:#fff;background:var(--night2);cursor:pointer;
-  border:1.5px solid rgba(255,255,255,.2);border-radius:14px;padding:.85rem 1.1rem;transition:background .2s,border-color .2s,transform .2s var(--ease)}
-.q-opts button:hover{border-color:var(--sun);transform:translateX(4px)}
-.q-result h3{font:800 clamp(2rem,5vw,2.8rem)/1.1 var(--disp);color:var(--sun);margin-bottom:.6rem}
-.q-result p{opacity:.9;margin-bottom:.8rem}
-.q-result .btn{margin-top:.6rem}
-
-/* ===== Match game ===== */
-.match-bar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-bottom:1.4rem;font-weight:600}
-.match-bar b{font:800 1.5rem var(--disp)}
-.match-bar .btn{margin-left:auto;padding:.5rem 1.2rem}
-.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
-.mc{aspect-ratio:1/1;padding:0;border:0;background:none;cursor:pointer;perspective:700px;font:inherit}
-.mc-in{position:relative;display:block;width:100%;height:100%;transition:transform .5s var(--ease);transform-style:preserve-3d}
-.mc.flip .mc-in,.mc.done .mc-in{transform:rotateY(180deg)}
-.mc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:grid;place-content:center;text-align:center;padding:.5rem}
-.mc-front{background:var(--night)}
-.mc-front::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 20px rgba(245,168,28,.7);margin:auto}
-.mc-back{transform:rotateY(180deg);background:#fff;border:2px solid var(--night);font-size:clamp(.8rem,2.2vw,1rem);line-height:1.25}
-.mc-back small{display:block;font-size:.7rem;color:var(--muted);margin-bottom:.2rem}
-.mc-back.tool{font:800 clamp(.95rem,2.6vw,1.3rem)/1.1 var(--disp)}
-.mc.done .mc-back{background:var(--sun);border-color:var(--sun)}
-.mc.done .mc-back small{color:var(--night)}
-.done-msg{font:800 1.8rem var(--disp);margin-top:1.4rem}
+/* ===== Facts ===== */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.fact{background:#fff;border:2px solid var(--night);border-radius:20px;padding:1.4rem 1.2rem}
+.fact b{display:block;font:800 clamp(2rem,4vw,2.8rem)/1 var(--disp);color:var(--night);margin-bottom:.6rem}
+.fact:nth-child(odd) b{color:#c27d00}
+.fact p{font-size:.98rem;line-height:1.5;color:var(--muted)}
 
 /* ===== Event ===== */
 .list div{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:1.25rem}
@@ -154,7 +133,7 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-botto
 /* ===== Responsive ===== */
 @media (max-width:780px){
   .two{grid-template-columns:1fr}
-  .match-grid{grid-template-columns:repeat(3,1fr)}
+  .facts{grid-template-columns:1fr 1fr}
   .list div{grid-template-columns:5rem 1fr}
   .sheet{border-radius:1.8rem 1.8rem 0 0;margin-top:-1.8rem}
 }
