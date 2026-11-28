@@ -1,121 +1,118 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>আবর্তন – Welcome, First Year</title>
-  <meta name="description" content="A welcome from Charnock Healthcare Institute to the first-year batch.">
-  <meta name="theme-color" content="#0F1B2D">
+  <title>আবর্তন – Welcome, First Year | 18 December 2026</title>
+  <meta name="description" content="You are invited to the welcome of the first-year batch. 18 December 2026, 9:00 AM onwards, Charnock Healthcare Institute.">
+  <meta name="theme-color" content="#05090F">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;800&family=Hind+Siliguri:wght@400;500;600&family=Share+Tech+Mono&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
 
-  <!-- ============ DAWN INTRO ============ -->
-  <section id="dawn" class="dawn" aria-label="Opening screen">
-    <div class="stars" aria-hidden="true"></div>
-    <div class="glow" aria-hidden="true"></div>
-    <div class="sun-rise" aria-hidden="true"></div>
-    <div class="ground" aria-hidden="true"></div>
-    <div class="dawn-text">
-      <p class="dawn-hi" id="dawnHi">স্বাগতম</p>
-      <h1 class="dawn-title">আবর্তন</h1>
-    </div>
-    <div class="dawn-ui">
-      <p id="dawnHint">It is still dark. Every first day begins before sunrise.</p>
-      <button class="btn" id="beginBtn">Begin your first day</button>
+  <!-- ============ INTRO: the dark radiology room ============ -->
+  <section id="intro" class="intro" aria-label="Opening screen">
+    <div class="panel" id="introPanel" aria-hidden="true"></div>
+    <div class="intro-ui" id="introUi">
+      <p class="mono">RADIOLOGY ROOM, LIGHTS OFF</p>
+      <button class="btn" id="onBtn">Switch on the light box</button>
     </div>
   </section>
+
+  <!-- shared artwork for both film layers -->
+  <template id="artTpl">
+    <div class="art">
+      <div class="art-text">
+        <p class="mono amber">PT: FIRST-YEAR BATCH &nbsp; FILM 01</p>
+        <p class="sw">স্বাগতম</p>
+        <p class="inv">You are invited to the welcome of the first-year batch</p>
+        <ul class="chips">
+          <li><span>DATE</span>18 December 2026</li>
+          <li><span>TIME</span>9:00 AM onwards</li>
+          <li><span>VENUE</span>Charnock Healthcare Institute</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 260 320" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><line x1="130" y1="6" x2="130" y2="314" stroke-width="12" stroke-dasharray="9 3" stroke-linecap="butt"/><g stroke-width="3"><path d="M126 68 Q50 58 58 106 Q72 128 124 126"/><path d="M134 68 Q210 58 202 106 Q188 128 136 126"/><path d="M126 84 Q42 74 50 122 Q64 144 124 142"/><path d="M134 84 Q218 74 210 122 Q196 144 136 142"/><path d="M126 100 Q36 90 44 138 Q58 160 124 158"/><path d="M134 100 Q224 90 216 138 Q202 160 136 158"/><path d="M126 116 Q32 106 40 154 Q54 176 124 174"/><path d="M134 116 Q228 106 220 154 Q206 176 136 174"/><path d="M126 132 Q32 122 40 170 Q54 192 124 190"/><path d="M134 132 Q228 122 220 170 Q206 192 136 190"/><path d="M126 148 Q36 138 44 186 Q58 208 124 206"/><path d="M134 148 Q224 138 216 186 Q202 208 136 206"/><path d="M126 164 Q44 154 52 202 Q66 224 124 222"/><path d="M134 164 Q216 154 208 202 Q194 224 136 222"/><path d="M126 180 Q56 170 64 218 Q78 240 124 238"/><path d="M134 180 Q204 170 196 218 Q182 240 136 238"/><path d="M126 196 Q70 186 78 234 Q92 256 124 254"/><path d="M134 196 Q190 186 182 234 Q168 256 136 254"/></g><path d="M126 56 Q100 44 60 58 M134 56 Q160 44 200 58" stroke-width="6"/><circle cx="46" cy="70" r="11" stroke-width="4"/><circle cx="214" cy="70" r="11" stroke-width="4"/><rect x="124" y="58" width="12" height="86" rx="6" stroke-width="3" fill="currentColor" fill-opacity=".25"/><line x1="130" y1="146" x2="130" y2="160" stroke-width="4"/></svg>
+    </div>
+  </template>
 
   <!-- ============ SITE ============ -->
   <div id="site" hidden>
 
-    <!-- HERO -->
-    <header class="hero">
-      <div class="hero-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="hero-sun" aria-hidden="true"></div>
-      <div class="hero-text">
-        <h2 class="title">আবর্তন</h2>
-        <p class="hero-line">Your first morning. A new cycle begins.</p>
-        <p class="hero-sub">Welcome to the first-year batch of Charnock Healthcare Institute</p>
-        <a href="#welcome" class="btn">Read our welcome</a>
+    <!-- THE INVITATION: an X-ray film on a light box -->
+    <header class="stage">
+      <div class="film" id="film" aria-label="Invitation printed on an X-ray film. Move across it to scan.">
+        <div class="film-top"><span class="mono amber">L</span><h1 class="film-title">আবর্তন</h1><span class="mono amber">R</span></div>
+        <div class="film-body" id="filmBody">
+          <div class="layer base" aria-hidden="true"></div>
+          <div class="layer reveal" id="reveal" aria-hidden="true"></div>
+          <div class="lens" id="lens" aria-hidden="true"></div>
+        </div>
+        <div class="film-foot mono"><span id="scanPct">SCAN 0%</span><span>CHARNOCK HEALTHCARE INSTITUTE</span><span>18 DEC 2026</span></div>
       </div>
+      <p class="hint" id="hint">Move your finger or mouse across the film to scan for your invitation.</p>
+      <button class="btn dark" id="revealAll">Reveal everything</button>
+      <a href="#report" class="down" aria-label="Go to the full report"><span></span></a>
     </header>
 
-    <!-- WELCOME MESSAGE -->
-    <section id="welcome" class="sheet chalk">
+    <!-- THE REPORT -->
+    <section id="report" class="film-sec report">
       <div class="wrap two">
-        <h2 class="big-hi">স্বাগতম<span class="dot"></span></h2>
         <div class="bn-text">
+          <h2>Clinical note</h2>
           <p>নতুন করিডোর, নতুন মুখ, আর মনে হাজারটা প্রশ্ন—প্রথম দিনটা এমনই হয়। চিন্তা কোরো না, আমরাও একদিন ঠিক এখানেই দাঁড়িয়েছিলাম।</p>
           <p>আজ যাঁরা ইন্টার্ন হয়ে বিদায় নিচ্ছেন, তাঁরাও একদিন তোমাদের মতোই প্রথম সকালে এই প্রাঙ্গণে পা রেখেছিলেন। এভাবেই ঘুরে ঘুরে আসে আবর্তন—একদল পথ দেখিয়ে যায়, আরেকদল সেই পথে হাঁটতে শুরু করে।</p>
           <p class="strong">স্বাগতম, নতুন বন্ধুরা। তোমাদের যাত্রা শুভ হোক।</p>
         </div>
-      </div>
-    </section>
-
-    <!-- BONES -->
-    <section id="bones" class="sheet night">
-      <div class="wrap two bones-grid">
-        <div class="skeleton-wrap"><svg id="skeleton" viewBox="0 0 300 640" role="group" aria-label="Skeleton, front view. Select a bone."><g class="bone" data-id="spine" tabindex="0" role="button" aria-label="Spine"><line class="hit" x1="150" y1="72" x2="150" y2="296" stroke-width="26"/><line class="vert" x1="150" y1="74" x2="150" y2="292" stroke-width="13" stroke-dasharray="8 3"/></g><g class="bone" data-id="ribs" tabindex="0" role="button" aria-label="Ribs"><rect class="hit" x="92" y="116" width="116" height="118"/><path d="M112 120 Q124 144 146 140"/><path d="M188 120 Q176 144 154 140"/><path d="M104 134 Q116 158 146 154"/><path d="M196 134 Q184 158 154 154"/><path d="M98 148 Q110 172 146 168"/><path d="M202 148 Q190 172 154 168"/><path d="M96 162 Q108 186 146 182"/><path d="M204 162 Q192 186 154 182"/><path d="M96 176 Q108 200 146 196"/><path d="M204 176 Q192 200 154 196"/><path d="M100 190 Q112 214 146 210"/><path d="M200 190 Q188 214 154 210"/><path d="M108 204 Q120 228 146 224"/><path d="M192 204 Q180 228 154 224"/></g><g class="bone" data-id="sternum" tabindex="0" role="button" aria-label="Sternum"><rect class="hit" x="138" y="112" width="24" height="90" /><rect class="f" x="145" y="114" width="10" height="72" rx="5"/><line x1="150" y1="188" x2="150" y2="200" stroke-width="4"/></g><g class="bone" data-id="clavicle" tabindex="0" role="button" aria-label="Clavicle"><path class="hit" d="M146 108 Q124 96 94 108" stroke-width="20"/><path class="hit" d="M154 108 Q176 96 206 108" stroke-width="20"/><path d="M146 108 Q124 96 94 108" stroke-width="6"/><path d="M154 108 Q176 96 206 108" stroke-width="6"/></g><g class="bone" data-id="skull" tabindex="0" role="button" aria-label="Skull"><path class="f" d="M120 38 C120 8 180 8 180 38 C180 54 174 64 166 70 L134 70 C126 64 120 54 120 38Z" stroke-width="3"/><circle cx="138" cy="40" r="5" stroke-width="2"/><circle cx="162" cy="40" r="5" stroke-width="2"/><path d="M147 52 L150 47 L153 52" stroke-width="2"/><path d="M136 72 Q150 90 164 72" stroke-width="3"/></g><g class="bone" data-id="pelvis" tabindex="0" role="button" aria-label="Pelvis"><path class="f" stroke-width="3" d="M150 292 C140 282 112 270 100 282 C92 300 98 326 116 342 L142 352 Q150 336 158 352 L184 342 C202 326 208 300 200 282 C188 270 160 282 150 292 Z"/></g><g class="bone" data-id="humerus" tabindex="0" role="button" aria-label="Humerus"><line class="hit" x1="96" y1="112" x2="78" y2="214" stroke-width="24"/><line class="hit" x1="204" y1="112" x2="222" y2="214" stroke-width="24"/><line x1="96" y1="112" x2="78" y2="214" stroke-width="12"/><line x1="204" y1="112" x2="222" y2="214" stroke-width="12"/></g><g class="bone" data-id="forearm" tabindex="0" role="button" aria-label="Radius and ulna"><line class="hit" x1="70" y1="222" x2="70" y2="326" stroke-width="28"/><line class="hit" x1="230" y1="222" x2="230" y2="326" stroke-width="28"/><line x1="76" y1="222" x2="56" y2="322" stroke-width="6"/><line x1="84" y1="222" x2="80" y2="326" stroke-width="6"/><line x1="224" y1="222" x2="244" y2="322" stroke-width="6"/><line x1="216" y1="222" x2="220" y2="326" stroke-width="6"/></g><g class="bone" data-id="hand" tabindex="0" role="button" aria-label="Hand"><ellipse class="hit" cx="66" cy="348" rx="22" ry="28"/><ellipse class="hit" cx="234" cy="348" rx="22" ry="28"/><ellipse class="f" cx="66" cy="346" rx="14" ry="20" stroke-width="3"/><ellipse class="f" cx="234" cy="346" rx="14" ry="20" stroke-width="3"/><path d="M60 338 L58 360 M66 336 L66 364 M72 338 L74 360 M240 338 L242 360 M234 336 L234 364 M228 338 L226 360" stroke-width="2"/></g><g class="bone" data-id="femur" tabindex="0" role="button" aria-label="Femur"><line class="hit" x1="124" y1="346" x2="134" y2="468" stroke-width="28"/><line class="hit" x1="176" y1="346" x2="166" y2="468" stroke-width="28"/><line x1="124" y1="348" x2="134" y2="468" stroke-width="14"/><line x1="176" y1="348" x2="166" y2="468" stroke-width="14"/><circle class="f" cx="121" cy="347" r="8" stroke-width="3"/><circle class="f" cx="179" cy="347" r="8" stroke-width="3"/></g><g class="bone" data-id="patella" tabindex="0" role="button" aria-label="Patella"><circle class="hit" cx="135" cy="480" r="17"/><circle class="hit" cx="165" cy="480" r="17"/><circle class="f" cx="135" cy="480" r="9" stroke-width="3"/><circle class="f" cx="165" cy="480" r="9" stroke-width="3"/></g><g class="bone" data-id="tibia" tabindex="0" role="button" aria-label="Tibia"><line class="hit" x1="139" y1="494" x2="140" y2="600" stroke-width="13"/><line class="hit" x1="161" y1="494" x2="160" y2="600" stroke-width="13"/><line x1="138" y1="494" x2="140" y2="600" stroke-width="9"/><line x1="162" y1="494" x2="160" y2="600" stroke-width="9"/></g><g class="bone" data-id="fibula" tabindex="0" role="button" aria-label="Fibula"><line class="hit" x1="126" y1="494" x2="127" y2="596" stroke-width="10"/><line class="hit" x1="174" y1="494" x2="173" y2="596" stroke-width="10"/><line x1="127" y1="494" x2="127" y2="596" stroke-width="4"/><line x1="173" y1="494" x2="173" y2="596" stroke-width="4"/></g><g class="bone" data-id="foot" tabindex="0" role="button" aria-label="Foot"><ellipse class="hit" cx="134" cy="618" rx="24" ry="14"/><ellipse class="hit" cx="166" cy="618" rx="24" ry="14"/><ellipse class="f" cx="134" cy="618" rx="20" ry="9" stroke-width="3"/><ellipse class="f" cx="166" cy="618" rx="20" ry="9" stroke-width="3"/></g></svg></div>
         <div>
-          <h2>Know your bones</h2>
-          <p class="lead">Every great technologist starts with the body. Tap a bone to meet it, or switch to test mode.</p>
-          <div class="tabs" role="tablist" aria-label="Mode">
-            <button role="tab" aria-selected="true" data-mode="learn">Learn</button>
-            <button role="tab" aria-selected="false" data-mode="test">Test yourself</button>
+          <h2>Findings</h2>
+          <dl class="rep">
+            <div><dt>Exam</dt><dd>Welcome of the first-year batch</dd></div>
+            <div><dt>Date</dt><dd>Friday, 18 December 2026</dd></div>
+            <div><dt>Time</dt><dd>9:00 AM onwards</dd></div>
+            <div><dt>Venue</dt><dd>Charnock Healthcare Institute</dd></div>
+            <div><dt>Impression</dt><dd>Come and begin the cycle with us.</dd></div>
+          </dl>
+          <p class="cd-label mono">TIME TO THE WELCOME</p>
+          <div class="countdown" id="countdown" aria-live="polite">
+            <div><b id="cd-d">00</b><small>days</small></div>
+            <div><b id="cd-h">00</b><small>hours</small></div>
+            <div><b id="cd-m">00</b><small>minutes</small></div>
+            <div><b id="cd-s">00</b><small>seconds</small></div>
           </div>
-          <div class="orb-panel" aria-live="polite">
-            <span class="tag" id="boneTag">Largest bone</span>
-            <h3 id="boneName">Femur</h3>
-            <p id="boneText"></p>
-            <button class="btn" id="boneNext" hidden>Next bone</button>
+          <div class="row-btns">
+            <button class="btn" id="calBtn">Save to calendar</button>
+            <a class="btn ghost-light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Charnock+Healthcare+Institute">Open map</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BONE FACTS -->
-    <section id="facts" class="sheet chalk">
+    <!-- BONE MATCH GAME -->
+    <section id="game" class="lightbox-sec">
       <div class="wrap">
-        <h2>Bones in numbers</h2>
-        <div class="facts">
-          <div class="fact"><b>206</b><p>bones in an adult body. Babies are born with roughly 270 to 300 that fuse as they grow.</p></div>
-          <div class="fact"><b>Femur</b><p>The thigh bone is the longest, heaviest and strongest bone in the body.</p></div>
-          <div class="fact"><b>Stapes</b><p>The smallest bone, deep in the middle ear. It is only about 3 mm long.</p></div>
-          <div class="fact"><b>Marrow</b><p>Inside many bones, marrow makes the body’s red cells, white cells and platelets.</p></div>
+        <h2>Bone match</h2>
+        <p class="lead">Flip two cards and pair each bone with what it is known for. Every round picks six bones at random.</p>
+        <div class="g-bar">
+          <span>Moves <b id="gMoves">0</b></span>
+          <span>Time <b id="gTime">0:00</b></span>
+          <span>Pairs <b id="gPairs">0</b> of 6</span>
+          <button class="btn dark small" id="gReset">New round</button>
         </div>
-      </div>
-    </section>
-
-    <!-- EVENT -->
-    <section id="event" class="sheet night">
-      <div class="wrap">
-        <h2>The welcome morning</h2>
-        <dl class="list">
-          <div><dt>When</dt><dd id="evWhen">Friday, 18 December</dd></div>
-          <div><dt>Where</dt><dd id="evWhere">Charnock Healthcare Institute</dd></div>
-        </dl>
-        <div class="countdown" id="countdown" hidden aria-live="polite">
-          <div><b id="cd-d">00</b><small>days</small></div>
-          <div><b id="cd-h">00</b><small>hours</small></div>
-          <div><b id="cd-m">00</b><small>minutes</small></div>
-          <div><b id="cd-s">00</b><small>seconds</small></div>
-        </div>
-        <div class="row-btns">
-          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Charnock+Healthcare+Institute">Open map</a>
-          <button class="btn ghost-light" id="calBtn" hidden>Save to calendar</button>
-        </div>
+        <div class="g-grid" id="gGrid"></div>
+        <p class="g-fact" id="gFact" aria-live="polite">Your first match will show a bone fact here.</p>
+        <div class="g-result" id="gResult" hidden></div>
       </div>
     </section>
 
     <!-- CLOSING -->
-    <footer class="sheet sun closing">
+    <footer class="film-sec closing">
       <p class="close-bn">স্বাগতম, আবর্তনের নতুন আবর্তে।</p>
-      <p class="close-en">The circle turns. You are part of it now.</p>
-      <button class="btn dark" id="replayBtn">Watch the sunrise again</button>
+      <p class="close-en">See you on 18 December, 9:00 AM.</p>
+      <button class="btn" id="replayBtn">Switch off the light box</button>
     </footer>
   </div>
 
