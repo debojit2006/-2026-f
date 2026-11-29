@@ -35,14 +35,14 @@ h2{font:800 clamp(1.9rem,4.6vw,3rem)/1.1 var(--disp);margin-bottom:1rem}
 .intro{position:fixed;inset:0;z-index:100;background:#020406;display:grid;place-items:center;transition:opacity 1s,visibility 1s}
 .intro.gone{opacity:0;visibility:hidden}
 .neon{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);margin:0;text-align:center;user-select:none;
-  font:800 clamp(5.5rem,24vw,14rem)/1.1 var(--bn);color:rgba(207,232,255,.09)}
+  font:800 clamp(5.5rem,24vw,14rem)/1.1 var(--bn);color:rgba(207,232,255,0)}
 .intro.on .neon{animation:neon 2.2s forwards}
 @keyframes neon{
-  0%{color:rgba(207,232,255,.09);text-shadow:none}
+  0%{color:rgba(207,232,255,0);text-shadow:none}
   8%{color:#E8F5FF;text-shadow:0 0 24px #8FC4F2,0 0 70px #4d9be0}
-  12%{color:rgba(207,232,255,.09);text-shadow:none}
+  12%{color:rgba(207,232,255,0);text-shadow:none}
   22%{color:#E8F5FF;text-shadow:0 0 24px #8FC4F2,0 0 70px #4d9be0}
-  27%{color:rgba(207,232,255,.09);text-shadow:none}
+  27%{color:rgba(207,232,255,0);text-shadow:none}
   45%,100%{color:#F4FAFF;text-shadow:0 0 16px #CFE8FF,0 0 48px #8FC4F2,0 0 110px #4d9be0}}
 .intro-ui{position:absolute;left:0;right:0;bottom:12vh;z-index:2;text-align:center;color:#8aa0b4;transition:opacity .5s}
 .intro-ui .mono{margin-bottom:1.2rem;font-size:.9rem}
