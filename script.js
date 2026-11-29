@@ -1,10 +1,9 @@
-/* আবর্তন – Freshers' invitation | X-ray film scan + bone match */
+/* আবর্তন – Freshers' 2026 invitation | countdown + bone match */
 (() => {
   'use strict';
 
   /* ---- Config: edit these ---- */
   const EVENT_START = new Date('2026-12-18T09:00:00+05:30'); // 18 Dec 2026, 9:00 AM IST
-  const EVENT_HOURS = 4;                                    // calendar length (assumed)
   const VENUE = 'Charnock Healthcare Institute';
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -18,64 +17,11 @@
     onBtn.disabled = true; intro.classList.add('on');
     timers.push(setTimeout(() => {
       site.hidden = false; intro.classList.add('gone'); document.body.classList.remove('locked');
-      scrollTo(0, 0); requestAnimationFrame(() => { measure(); if (reduce) revealAll(true); });
+      scrollTo(0, 0);
     }, reduce ? 200 : 2300));
   });
 
-  /* ================= X-ray film scan ================= */
-  $$('.layer').forEach(l => (l.innerHTML = $('#artTpl').innerHTML));
-  const film = $('#film'), body = $('#filmBody'), reveal = $('#reveal'), lens = $('#lens'), pct = $('#scanPct'), hint = $('#hint');
-  const COLS = 14, ROWS = 8;
-  let W = 0, H = 0, R = 140, curR = 140, seen = new Set(), done = false, lastUser = 0, raf = 0;
-
-  const setPos = (x, y) => { reveal.style.setProperty('--x', x + 'px'); reveal.style.setProperty('--y', y + 'px'); lens.style.transform = `translate(${x - lens.offsetWidth / 2}px,${y - lens.offsetHeight / 2}px)`; };
-  const setR = r => { curR = r; reveal.style.setProperty('--r', r + 'px'); lens.style.width = lens.style.height = r * 1.7 + 'px'; };
-  function measure() {
-    const b = body.getBoundingClientRect(); W = b.width; H = b.height;
-    R = Math.max(90, Math.min(170, Math.min(W, H) * 0.3));
-    if (!done) { setR(R); setPos(W / 2, H / 2); }
-  }
-  addEventListener('resize', measure);
-
-  function animateR(to, ms = 800) {
-    cancelAnimationFrame(raf); const from = curR, t0 = performance.now();
-    const step = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3; setR(from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step);
-  }
-  function revealAll(instant) {
-    if (done && !instant) return; done = true; film.classList.add('done');
-    pct.textContent = 'SCAN COMPLETE'; hint.textContent = 'Scan complete. The full report is just below.';
-    const big = Math.hypot(W, H);
-    instant ? setR(big) : animateR(big, 900);
-  }
-  function finish() { film.classList.remove('flash'); void film.offsetWidth; film.classList.add('flash'); revealAll(); }
-
-  function mark(x, y) {
-    for (let i = 0; i < COLS; i++) for (let j = 0; j < ROWS; j++) {
-      if (Math.hypot((i + .5) * W / COLS - x, (j + .5) * H / ROWS - y) < R * 0.9) seen.add(i * ROWS + j);
-    }
-    const p = seen.size / (COLS * ROWS);
-    if (!done) pct.textContent = 'SCAN ' + Math.min(99, Math.round(p * 100)) + '%';
-    if (p >= 0.85) finish();
-  }
-  function onMove(e) {
-    if (done) return;
-    const b = body.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-    lastUser = performance.now(); setPos(x, y); mark(x, y);
-  }
-  body.addEventListener('pointermove', onMove);
-  body.addEventListener('pointerdown', onMove);
-  $('#revealAll').addEventListener('click', () => revealAll());
-
-  // gentle auto-sweep while the visitor is idle, so the film never looks empty
-  (function auto(now) {
-    if (!done && !reduce && W && now - lastUser > 2200) {
-      setPos(W * (.5 + .38 * Math.sin(now / 1500)), H * (.5 + .32 * Math.sin(now / 900 + 1)));
-    }
-    requestAnimationFrame(auto);
-  })(0);
-
-  /* ================= Countdown + calendar ================= */
+  /* ================= Countdown ================= */
   const cd = { d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s') }, pad = n => String(n).padStart(2, '0');
   function tick() {
     const diff = EVENT_START - new Date();
@@ -85,15 +31,6 @@
     cd.m.textContent = pad(Math.floor(s % 3600 / 60)); cd.s.textContent = pad(s % 60);
   }
   const iv = setInterval(tick, 1000); tick();
-  $('#calBtn').addEventListener('click', () => {
-    const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const end = new Date(EVENT_START.getTime() + EVENT_HOURS * 3600e3);
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Abartan//Freshers//EN', 'BEGIN:VEVENT',
-      `UID:abartan-fresh-${EVENT_START.getTime()}@welcome`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(EVENT_START)}`, `DTEND:${fmt(end)}`,
-      'SUMMARY:আবর্তন – Welcome of the first-year batch', `LOCATION:${VENUE}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'abartan-welcome.ics' });
-    document.body.appendChild(a); a.click(); a.remove();
-  });
 
   /* ================= Bone match game ================= */
   const POOL = [
@@ -150,10 +87,8 @@
 
   /* ================= Replay: switch the light box off ================= */
   $('#replayBtn').addEventListener('click', () => {
-    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+    timers.forEach(clearTimeout); timers = [];
     scrollTo(0, 0); site.hidden = true; document.body.classList.add('locked');
-    seen.clear(); done = false; film.classList.remove('done', 'flash'); pct.textContent = 'SCAN 0%';
-    hint.textContent = 'Move your finger or mouse across the film to scan for your invitation.';
     newRound(); intro.classList.remove('on', 'gone'); onBtn.disabled = false; onBtn.focus();
   });
 })();
